@@ -247,7 +247,7 @@ function closePause(){paused=false;$('pz').style.display='none';$('msg').parentN
 $('bt').onclick=openBuy;$('bc').onclick=closeBuy;$('gb').onclick=openPause;$('rs').onclick=closePause;
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&inMatch&&alive&&!menu&&!paused)openPause()});
 $('go').onclick=startMatch;
-document.querySelectorAll('.w').forEach(b=>b.onclick=()=>pick(b.dataset.w));
+document.querySelectorAll('.w[data-w]').forEach(b=>b.onclick=()=>pick(b.dataset.w));
 document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{team=b.dataset.t;document.querySelectorAll('.t').forEach(x=>x.classList.toggle('sel',x==b))});
 if(touchDev){$('tc').style.display='block';$('hud').style.fontSize='13px'}
 const sw=k=>{if(alive&&own[k])pick(k)};
@@ -295,7 +295,7 @@ S.fog.far=k=='low'?40:62;C.fov=Q.fov;C.updateProjectionMatrix();
 const f=o=>o.traverse(m=>{if(m.isMesh&&m.material.visible!==false)m.castShadow=Q.sh});Object.values(remote).forEach(f);bots.forEach(f)}
 let pt=performance.now(),lp=0,bob=0;pick('ak');P.set(-24*K,1.6,34*K);
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-pt)/1000);pt=n;sync(dt,n);
-if(room&&n-lp>60){lp=n;room.presence({t:team,m:inMatch?1:0,x:+P.x.toFixed(2),z:+P.z.toFixed(2),yw:+yaw.toFixed(2),j:+jumpY.toFixed(2),c:crouching?1:0,hp:alive?Math.round(hp):0,k:kills,w:cw,sh:shots,h:hits,dc,lk}).catch(()=>{})}
+if(room&&n-lp>60){lp=n;room.presence({t:team,m:inMatch?1:0,x:+P.x.toFixed(2),z:+P.z.toFixed(2),yw:+yaw.toFixed(2),j:+jumpY.toFixed(2),c:crouching?1:0,hp:alive?Math.round(hp):0,k:kills,w:cw,sh:shots,h:hits,dc,lk})}
 if(inMatch&&!over&&n>=roundEnds)endRound(false);if(bomb&&!over&&n>=bomb.at){bomb=null;feed('القنبلة','الجولة','انفجار');endRound(team==='r')}
 if(n-hint>800){hint=n;if(inMatch)hud();else{const c=room?room.peers().filter(p=>!p.isMe).length:-1;$('pl').textContent=c<0?'تقدر تلعب ضد البوت أو تنشئ غرفة خاصة لصاحبك':c?'صديقك بالغرفة ('+c+'). اضغطوا PLAY بفريقين مختلفين.':'ما في حدا بالغرفة. اضغط PLAY لتتدرب ضد البوت.'}}
 const cb=canBuy();$('bt').style.display=cb&&!menu?'block':'none';if(cb)$('bt').textContent='🛒 شراء '+Math.ceil((buyUntil-n)/1000);else if(menu)closeBuy();
